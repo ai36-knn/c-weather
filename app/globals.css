@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* ─── Animation custom properties ─────────────────────────────────── */
+:root {
+  --enter-dur: 500ms;
+  --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bar-dur: 750ms;
+  --num-dur: 400ms;
+}
+
+/* ─── prefers-reduced-motion guard ─────────────────────────────────── */
+/* Framer Motion reads this via useReducedMotion(); the CSS rule below
+   covers any residual CSS animations/transitions not managed by Motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #0a1628;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
